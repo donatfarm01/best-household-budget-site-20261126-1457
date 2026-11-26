@@ -17,7 +17,11 @@ export function openModal(title, innerHTML) {
     </div>
   </div>`;
   const onClick = (ev) => {
-    if (ev.target.closest('[data-close]')) closeModal();
+    // Close only when the backdrop itself or the x button is clicked.
+    // A descendant check would also catch every click inside the dialog
+    // (the backdrop is an ancestor of the form), closing the modal
+    // before a submit button can fire its form.
+    if (ev.target instanceof HTMLElement && ev.target.hasAttribute('data-close')) closeModal();
   };
   const onKey = (ev) => {
     if (ev.key === 'Escape') closeModal();
