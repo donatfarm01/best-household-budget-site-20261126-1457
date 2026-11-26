@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DompetKita — Anggaran Rumah Tangga Keluarga Mahendra</title>
+<meta name="description" content="DompetKita membantu Keluarga Mahendra mencatat pemasukan, mengendalikan pengeluaran, menjaga anggaran tiap kategori, dan menabung untuk tujuan bersama.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#/" aria-label="DompetKita — Beranda">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32"><rect x="2" y="7" width="28" height="20" rx="4" fill="#1e4d2c"/><rect x="2" y="7" width="28" height="6" rx="3" fill="#2e7d46"/><circle cx="22" cy="19" r="3.2" fill="#f5b942"/><path d="M6 12h6" stroke="#faf6ee" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text"><strong>DompetKita</strong><small>Anggaran Keluarga Mahendra</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#/" data-route="">Beranda</a>
+      <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+      <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+      <a href="#/tujuan" data-route="tujuan">Tujuan</a>
+      <a href="#/laporan" data-route="laporan">Laporan</a>
+    </nav>
+    <button class="btn btn-primary btn-add" id="add-tx-btn" type="button">+ Tambah Transaksi</button>
+  </div>
+</header>
+<main id="view" class="wrap" aria-live="polite"></main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>DompetKita</strong> — anggaran rumah tangga Keluarga Mahendra, November 2026. Semua data tersimpan di peramban Anda sendiri, tidak dikirim ke mana pun.</p>
+    <p class="footer-data">
+      <button type="button" class="btn btn-ghost btn-small" id="export-data-btn">Unduh Data (JSON)</button>
+      <button type="button" class="btn btn-ghost btn-small" id="import-data-btn">Muat Data</button>
+      <input type="file" id="import-data-file" accept="application/json" hidden>
+      <button type="button" class="btn btn-ghost btn-small" id="reset-data-btn">Kembalikan ke Contoh Awal</button>
+    </p>
+    <p class="footer-links"><a href="#/transaksi">Transaksi</a> · <a href="#/anggaran">Anggaran</a> · <a href="#/tujuan">Tujuan Menabung</a> · <a href="#/laporan">Laporan</a></p>
+  </div>
+</footer>
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
